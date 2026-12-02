@@ -1,2 +1,1 @@
-# RAVEN---An-Agentic-AI-Framework-for-Open-Source-Intelligence-Identity-Resolution
-Final Year BE Project
+RAVEN — Reconnaissance and Verification Engine for Network Intelligence
