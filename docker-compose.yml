@@ -1,0 +1,121 @@
+version: '3.8'
+
+services:
+  # ============================================
+  # PYTHON-BASED TOOLS
+  # ============================================
+  
+  sherlock:
+    build:  ./docker/sherlock
+    container_name: osint_sherlock
+    networks:
+      - osint_network
+    volumes: 
+      - ./data/outputs:/app/outputs
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    command: tail -f /dev/null
+
+  holehe:
+    build: ./docker/holehe
+    container_name:  osint_holehe
+    networks:
+      - osint_network
+    volumes:
+      - ./data/outputs:/app/outputs
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart:  unless-stopped
+    command: tail -f /dev/null
+
+  maigret:
+    build:  ./docker/maigret
+    container_name: osint_maigret
+    networks:
+      - osint_network
+    volumes:
+      - ./data/outputs:/app/outputs
+    environment: 
+      - PYTHONUNBUFFERED=1
+    restart:  unless-stopped
+    command: tail -f /dev/null
+
+  ghunt:
+    container_name: osint_ghunt
+    build:
+      context: ./docker/ghunt
+      dockerfile: Dockerfile
+    volumes:
+      - ./data/outputs:/app/outputs
+      - ./docker/ghunt/credentials:/root/.malfrats/ghunt  # ✅ CHANGED:  Mount credentials directory
+    networks:
+      - osint_network
+    stdin_open: true
+    tty: true
+    command: tail -f /dev/null
+
+  # ============================================
+  # NODE.JS-BASED TOOLS
+  # ============================================
+  
+  social-analyzer:
+    build: ./docker/social-analyzer
+    container_name: osint_social_analyzer
+    networks:
+      - osint_network
+    volumes: 
+      - ./data/outputs:/app/outputs
+    restart: unless-stopped
+    command: tail -f /dev/null
+
+  # ============================================
+  # WEB-BASED TOOLS
+  # ============================================
+  
+  spiderfoot:
+    build: ./docker/spiderfoot
+    container_name: osint_spiderfoot
+    ports:
+      - "5001:5001"  # Web UI access
+    networks:
+      - osint_network
+    volumes: 
+      - ./data/spiderfoot:/var/lib/spiderfoot 
+      - ./data/outputs:/app/outputs
+      - ./data/spiderfoot_data:/app/spiderfoot_data  # Persist scans
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+  # Add this service to your docker-compose.yml
+
+
+  theharvester:
+    container_name: osint_theharvester
+    build:
+      context: ./docker/theharvester
+      dockerfile: Dockerfile
+    volumes:
+      - ./data/outputs:/app/outputs
+    networks:
+      - osint_network
+    stdin_open: true
+    tty: true
+    command: tail -f /dev/null
+
+
+  phoneinfoga:
+    container_name: osint_phoneinfoga
+    build: 
+      context: ./docker/phoneinfoga
+      dockerfile: Dockerfile
+    command: tail -f /dev/null
+    networks:
+      - osint_network
+    restart: unless-stopped
+    
+
+
+networks:
+  osint_network: 
+    driver: bridge

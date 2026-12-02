@@ -1,0 +1,58 @@
+# Existing
+docker
+pydantic>=2.0
+
+# LangGraph & LangChain
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-openai>=0.2.0       # OpenAI integration
+langchain-anthropic>=0.2.0    # Claude integration (optional)
+langchain-ollama>=0.2.0      # Ollama integration (optional)
+
+# LLM Providers
+openai>=1.0.0
+anthropic>=0.25.0
+
+# Utilities
+python-dotenv>=1.0.0
+colorama>=0.4.6
+rich>=13.0.0
+typer>=0.12.0
+
+# Data Processing
+pandas>=2.0.0
+jsonschema>=4.0.0
+
+# Testing
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+
+click
+dotenv
+
+#API
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart==0.0.6
+pydantic[email]
+
+geopy
+beautifulsoup4
+
+scrapingbee==2.4.1  
+
+
+shodan
+click
+click-plugins
+colorama
+requests>=2.2.1
+XlsxWriter
+ipaddress;python_version<='2.7'
+tldextract
+
+reportlab
+sqlalchemy 
+psycopg2-binary
+
+PyJWT

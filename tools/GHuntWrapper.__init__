@@ -1,0 +1,4 @@
+def __init__(self, output_dir: str = "./data/outputs"):
+    super().__init__(container_name="osint_ghunt", timeout=90)  # ✅ Must match docker-compose.yml
+    self. output_dir = Path(output_dir)
+    self.output_dir.mkdir(parents=True, exist_ok=True)
